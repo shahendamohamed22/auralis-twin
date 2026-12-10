@@ -1,0 +1,28 @@
+{
+  "name": "auralis-vehicle-twin",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A complete local React demonstration of a personal vehicle digital twin.",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "node --test tests/*.test.js",
+    "export:models": "node scripts/export-models.mjs",
+    "generate:data": "node scripts/generate-data.mjs"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.187.0",
+    "lucide-react": "0.577.0",
+    "@fontsource/manrope": "5.3.0"
+  },
+  "devDependencies": {
+    "vite": "8.3.8"
+  }
+}

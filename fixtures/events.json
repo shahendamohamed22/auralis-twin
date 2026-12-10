@@ -1,0 +1,90 @@
+[
+  {
+    "id": "e1",
+    "date": "2026-11-11",
+    "time": "10:38",
+    "title": "Cooling needs a closer look",
+    "type": "care",
+    "component": "cooling",
+    "detail": "Flow stayed below Olive’s usual range after the morning trip.",
+    "severity": "attention",
+    "minute": 32
+  },
+  {
+    "id": "e2",
+    "date": "2026-11-11",
+    "time": "10:31",
+    "title": "Parked at Garden parking",
+    "type": "trip",
+    "component": "gps",
+    "detail": "Zone B · last valid position saved with an 8 m estimated accuracy.",
+    "severity": "good",
+    "minute": 25
+  },
+  {
+    "id": "e3",
+    "date": "2026-11-11",
+    "time": "10:31",
+    "title": "All doors report locked",
+    "type": "protection",
+    "component": "doors",
+    "detail": "Four lock-position signals confirmed. No control command was sent.",
+    "severity": "good",
+    "minute": 25
+  },
+  {
+    "id": "e4",
+    "date": "2026-11-11",
+    "time": "10:06",
+    "title": "Morning journey",
+    "type": "trip",
+    "component": "motor",
+    "detail": "18.4 km · 25 minutes · 2.6 kWh · Home → Garden parking.",
+    "severity": "good",
+    "minute": 0
+  },
+  {
+    "id": "e5",
+    "date": "2026-11-10",
+    "time": "22:10",
+    "title": "Charging finished",
+    "type": "energy",
+    "component": "battery",
+    "detail": "Added 12.4 kWh. Battery reached your recorded 80% level.",
+    "severity": "good",
+    "minute": 5
+  },
+  {
+    "id": "e6",
+    "date": "2026-11-10",
+    "time": "03:00",
+    "title": "Personal model updated",
+    "type": "learning",
+    "component": "gateway",
+    "detail": "A new candidate passed the demo validation checks.",
+    "severity": "good",
+    "minute": 18
+  },
+  {
+    "id": "e7",
+    "date": "2026-11-09",
+    "time": "16:22",
+    "title": "Connection restored",
+    "type": "device",
+    "component": "gateway",
+    "detail": "A buffered trip uploaded with its original timestamps.",
+    "severity": "good",
+    "minute": 10
+  },
+  {
+    "id": "e8",
+    "date": "2026-11-06",
+    "time": "12:00",
+    "title": "Routine inspection recorded",
+    "type": "service",
+    "component": "wheels",
+    "detail": "Workshop checked tires and brakes. No sensor-based tire health is available.",
+    "severity": "good",
+    "minute": 0
+  }
+]

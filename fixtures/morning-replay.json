@@ -1,0 +1,462 @@
+[
+  {
+    "minute": 0,
+    "time": "10:06",
+    "temperature": 32,
+    "flow": 4.88,
+    "battery": 84,
+    "speed": 32,
+    "locked": false,
+    "gap": false
+  },
+  {
+    "minute": 1,
+    "time": "10:07",
+    "temperature": 32.5,
+    "flow": 4.95,
+    "battery": 83.8,
+    "speed": 41.588510772084064,
+    "locked": false,
+    "gap": false
+  },
+  {
+    "minute": 2,
+    "time": "10:08",
+    "temperature": 33,
+    "flow": 4.83,
+    "battery": 83.5,
+    "speed": 48.82941969615793,
+    "locked": false,
+    "gap": false
+  },
+  {
+    "minute": 3,
+    "time": "10:09",
+    "temperature": 33.4,
+    "flow": 4.93,
+    "battery": 83.3,
+    "speed": 51.94989973208109,
+    "locked": false,
+    "gap": false
+  },
+  {
+    "minute": 4,
+    "time": "10:10",
+    "temperature": 33.7,
+    "flow": 4.76,
+    "battery": 83,
+    "speed": 50.185948536513635,
+    "locked": false,
+    "gap": false
+  },
+  {
+    "minute": 5,
+    "time": "10:11",
+    "temperature": 34,
+    "flow": 4.78,
+    "battery": 82.8,
+    "speed": 43.96944288207913,
+    "locked": false,
+    "gap": false
+  },
+  {
+    "minute": 6,
+    "time": "10:12",
+    "temperature": 34.2,
+    "flow": 4.8,
+    "battery": 82.6,
+    "speed": 34.82240016119734,
+    "locked": false,
+    "gap": false
+  },
+  {
+    "minute": 7,
+    "time": "10:13",
+    "temperature": 34.3,
+    "flow": 4.83,
+    "battery": 82.3,
+    "speed": 24.984335446207602,
+    "locked": false,
+    "gap": false
+  },
+  {
+    "minute": 8,
+    "time": "10:14",
+    "temperature": 34.5,
+    "flow": 4.71,
+    "battery": 82.1,
+    "speed": 16.863950093841435,
+    "locked": false,
+    "gap": false
+  },
+  {
+    "minute": 9,
+    "time": "10:15",
+    "temperature": 34.6,
+    "flow": 4.85,
+    "battery": 81.8,
+    "speed": 12.44939764669806,
+    "locked": false,
+    "gap": false
+  },
+  {
+    "minute": 10,
+    "time": "10:16",
+    "temperature": 34.7,
+    "flow": 4.9,
+    "battery": 81.6,
+    "speed": 12.82151450673723,
+    "locked": false,
+    "gap": false
+  },
+  {
+    "minute": 11,
+    "time": "10:17",
+    "temperature": 34.9,
+    "flow": 4.83,
+    "battery": 81.4,
+    "speed": 17.889193488592163,
+    "locked": false,
+    "gap": false
+  },
+  {
+    "minute": 12,
+    "time": "10:18",
+    "temperature": 35.2,
+    "flow": 4.79,
+    "battery": 81.1,
+    "speed": 26.411690036021483,
+    "locked": false,
+    "gap": false
+  },
+  {
+    "minute": 13,
+    "time": "10:19",
+    "temperature": 35.6,
+    "flow": 4.85,
+    "battery": 80.9,
+    "speed": 36.30239976175631,
+    "locked": false,
+    "gap": false
+  },
+  {
+    "minute": 14,
+    "time": "10:20",
+    "temperature": 36,
+    "flow": 4.79,
+    "battery": 80.6,
+    "speed": 45.13973197437578,
+    "locked": false,
+    "gap": false
+  },
+  {
+    "minute": 15,
+    "time": "10:21",
+    "temperature": 36.5,
+    "flow": 4.94,
+    "battery": 80.4,
+    "speed": 50.75999953549478,
+    "locked": false,
+    "gap": false
+  },
+  {
+    "minute": 16,
+    "time": "10:22",
+    "temperature": 37,
+    "flow": 4.93,
+    "battery": 80.2,
+    "speed": 51.78716493246763,
+    "locked": false,
+    "gap": false
+  },
+  {
+    "minute": 17,
+    "time": "10:23",
+    "temperature": 37.5,
+    "flow": 4.79,
+    "battery": 79.9,
+    "speed": 47.96974225246981,
+    "locked": false,
+    "gap": true
+  },
+  {
+    "minute": 18,
+    "time": "10:24",
+    "temperature": 38,
+    "flow": 4.81,
+    "battery": 79.7,
+    "speed": 40.242369704835134,
+    "locked": false,
+    "gap": true
+  },
+  {
+    "minute": 19,
+    "time": "10:25",
+    "temperature": 38.4,
+    "flow": 4.81,
+    "battery": 79.4,
+    "speed": 30.496977590763812,
+    "locked": false,
+    "gap": false
+  },
+  {
+    "minute": 20,
+    "time": "10:26",
+    "temperature": 38.7,
+    "flow": 4.7,
+    "battery": 79.2,
+    "speed": 21.119577782212605,
+    "locked": false,
+    "gap": false
+  },
+  {
+    "minute": 21,
+    "time": "10:27",
+    "temperature": 38.9,
+    "flow": 4.97,
+    "battery": 79,
+    "speed": 14.4060848005666,
+    "locked": false,
+    "gap": false
+  },
+  {
+    "minute": 22,
+    "time": "10:28",
+    "temperature": 39.1,
+    "flow": 4.91,
+    "battery": 78.7,
+    "speed": 12.00019586898593,
+    "locked": false,
+    "gap": false
+  },
+  {
+    "minute": 23,
+    "time": "10:29",
+    "temperature": 39.2,
+    "flow": 4.79,
+    "battery": 78.5,
+    "speed": 14.49095650623143,
+    "locked": false,
+    "gap": false
+  },
+  {
+    "minute": 24,
+    "time": "10:30",
+    "temperature": 39.4,
+    "flow": 4.74,
+    "battery": 78.2,
+    "speed": 21.2685416399913,
+    "locked": false,
+    "gap": false
+  },
+  {
+    "minute": 25,
+    "time": "10:31",
+    "temperature": 39.5,
+    "flow": 4.75,
+    "battery": 78,
+    "speed": 0,
+    "locked": true,
+    "gap": false
+  },
+  {
+    "minute": 26,
+    "time": "10:32",
+    "temperature": 39.6,
+    "flow": 2.39,
+    "battery": 78,
+    "speed": 0,
+    "locked": true,
+    "gap": false
+  },
+  {
+    "minute": 27,
+    "time": "10:33",
+    "temperature": 39.9,
+    "flow": 2.22,
+    "battery": 78,
+    "speed": 0,
+    "locked": true,
+    "gap": false
+  },
+  {
+    "minute": 28,
+    "time": "10:34",
+    "temperature": 40.2,
+    "flow": 2.27,
+    "battery": 78,
+    "speed": 0,
+    "locked": true,
+    "gap": false
+  },
+  {
+    "minute": 29,
+    "time": "10:35",
+    "temperature": 40.6,
+    "flow": 2.34,
+    "battery": 78,
+    "speed": 0,
+    "locked": true,
+    "gap": false
+  },
+  {
+    "minute": 30,
+    "time": "10:36",
+    "temperature": 41,
+    "flow": 2.31,
+    "battery": 78,
+    "speed": 0,
+    "locked": true,
+    "gap": false
+  },
+  {
+    "minute": 31,
+    "time": "10:37",
+    "temperature": 41.5,
+    "flow": 2.38,
+    "battery": 78,
+    "speed": 0,
+    "locked": true,
+    "gap": false
+  },
+  {
+    "minute": 32,
+    "time": "10:38",
+    "temperature": 42,
+    "flow": 2.32,
+    "battery": 78,
+    "speed": 0,
+    "locked": true,
+    "gap": false
+  },
+  {
+    "minute": 33,
+    "time": "10:39",
+    "temperature": 42.2,
+    "flow": 2.37,
+    "battery": 78,
+    "speed": 0,
+    "locked": true,
+    "gap": false
+  },
+  {
+    "minute": 34,
+    "time": "10:40",
+    "temperature": 42.3,
+    "flow": 2.39,
+    "battery": 78,
+    "speed": 0,
+    "locked": true,
+    "gap": false
+  },
+  {
+    "minute": 35,
+    "time": "10:41",
+    "temperature": 42.4,
+    "flow": 2.3,
+    "battery": 78,
+    "speed": 0,
+    "locked": true,
+    "gap": false
+  },
+  {
+    "minute": 36,
+    "time": "10:42",
+    "temperature": 42.4,
+    "flow": 2.3,
+    "battery": 78,
+    "speed": 0,
+    "locked": true,
+    "gap": false
+  },
+  {
+    "minute": 37,
+    "time": "10:43",
+    "temperature": 42.3,
+    "flow": 2.25,
+    "battery": 78,
+    "speed": 0,
+    "locked": true,
+    "gap": false
+  },
+  {
+    "minute": 38,
+    "time": "10:44",
+    "temperature": 42.2,
+    "flow": 2.29,
+    "battery": 78,
+    "speed": 0,
+    "locked": true,
+    "gap": false
+  },
+  {
+    "minute": 39,
+    "time": "10:45",
+    "temperature": 42,
+    "flow": 2.3,
+    "battery": 78,
+    "speed": 0,
+    "locked": true,
+    "gap": false
+  },
+  {
+    "minute": 40,
+    "time": "10:46",
+    "temperature": 41.8,
+    "flow": 2.37,
+    "battery": 78,
+    "speed": 0,
+    "locked": true,
+    "gap": false
+  },
+  {
+    "minute": 41,
+    "time": "10:47",
+    "temperature": 41.6,
+    "flow": 2.29,
+    "battery": 78,
+    "speed": 0,
+    "locked": true,
+    "gap": false
+  },
+  {
+    "minute": 42,
+    "time": "10:48",
+    "temperature": 41.5,
+    "flow": 2.39,
+    "battery": 78,
+    "speed": 0,
+    "locked": true,
+    "gap": false
+  },
+  {
+    "minute": 43,
+    "time": "10:49",
+    "temperature": 41.4,
+    "flow": 2.28,
+    "battery": 78,
+    "speed": 0,
+    "locked": true,
+    "gap": false
+  },
+  {
+    "minute": 44,
+    "time": "10:50",
+    "temperature": 41.4,
+    "flow": 2.26,
+    "battery": 78,
+    "speed": 0,
+    "locked": true,
+    "gap": false
+  },
+  {
+    "minute": 45,
+    "time": "10:51",
+    "temperature": 41.5,
+    "flow": 2.27,
+    "battery": 78,
+    "speed": 0,
+    "locked": true,
+    "gap": false
+  }
+]
