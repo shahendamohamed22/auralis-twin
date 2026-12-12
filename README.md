@@ -1,4 +1,4 @@
-# Auralis — your car, understood
+# Auralis Platinum — edition 3.0
 
 A complete, light-theme React presentation of the revised EV digital-twin product. Designed for car owners on phones and desktops, with an additional mechanic workspace. All readings and locations are generated. This is a working local UX and modeling demonstration, not a connected automotive system.
 
@@ -42,9 +42,9 @@ Use the sliders icon in the top bar to demonstrate normal readings, cooling atte
 ## What is implemented
 
 - 14 routes: overview, car, protection, history, care, workshop, simulation, learning, garage, devices, setup, settings, help and introduction.
-- Responsive desktop navigation and a phone bottom-navigation shell; a local responsive review page at `/responsive-check.html` with 360, 390, 768 and 1280 pixel viewports.
+- Showroom-style horizontal desktop navigation and a phone bottom-navigation shell; a local responsive review page at `/responsive-check.html` with 360, 390, 768 and 1280 pixel viewports.
 - Original procedural 3D vehicle with battery, motor, inverter, cooling loop, doors/locks, GNSS, IMU, gateway, backup supply and wheels. No downloaded car model or third-party car brand assets.
-- Three.js WebGL rendering; automatic Three.js SVGRenderer fallback using the same 3D geometry when WebGL is unavailable. The fallback remains rotatable/selectable, with simpler lighting.
+- Three.js WebGL rendering; automatic CPU depth-buffer rendering fallback using the same 3D geometry when WebGL is unavailable. The fallback uses the same original geometry, proper depth occlusion, rotation, selection and simplified lighting.
 - Original animated SVG parking map and learning illustration, reduced-motion CSS, accessible component buttons, visible focus, skip link, text status alongside colors, form labels and text errors.
 - Generated sessions, deterministic replay, explicit gaps, local service notes, saved scenarios, model registry, notification preferences and settings persistence.
 - Actual local regression fitting, chronological validation, candidate promotion policy, manual version selection and bounded five-minute thermal predictions.
@@ -98,7 +98,7 @@ scripts/export-models.mjs    Rebuild the GLB deliverables from the same source
 scripts/generate-data.mjs    Rebuild the inspectable fixture JSON
 fixtures/                    Generated training data and initial model card
 tests/                      Node tests for model contracts and 3D identities
-docs/                       Proposal, design reference, integration contract, QA notes
+docs/                       Current PDF guide, design plan, integration contract, QA notes
 dist/                       Production build for static serving
 ```
 
@@ -129,3 +129,13 @@ Tests cover geometry identities/bounds, reproducible sessions, chronological sep
 React and React DOM, Vite, Three.js, Lucide React icons and locally bundled Manrope fonts. Exact versions are locked in `package-lock.json`. No API secrets are included. See `THIRD_PARTY_NOTICES.md` and the design reference for licenses and inspiration links.
 
 The UI was researched against public Dribbble and Behance vehicle-companion work, then designed and implemented originally. No third-party screenshots, proprietary UI layouts or car meshes are bundled.
+
+## Platinum design edition (26 November 2026)
+
+The design direction adapts the supplied automotive showroom references: platinum canvas, white floating cards, graphite car and black active navigation, with a restrained lime accent. It uses an original EV, not a branded sports car. Health keeps its own text and semantic colors.
+
+Desktop: Monitor, Protect, History, Care and What if are primary. **More** contains My car, Garage, My car’s model, Workshop, My kit, setup, preferences, help and the presentation. Mobile retains bottom navigation and an expandable menu. The full design decisions are in `DESIGN_PLAN.md`.
+
+The 36-scene reveal.js presentation is bundled at `/presentation/index.html`. Use its Next button or arrow keys, Contents, and Study notes. The deck runs from the same Vite/static server; all fonts and libraries are bundled. It is also delivered as a separate project with its own README.
+
+`QA_REPORT.md` records automated tests, observed UI checks and the remaining integration boundaries. The documentation PDF accompanies the full edition bundle.

@@ -1,39 +1,34 @@
-# Verification record
+# Auralis Platinum • verification record
 
-Release: Auralis 2.0.0. Final packaging check: 12 November 2026.
+Edition 3.0, 26 November 2026. This records the checks actually performed, and their limits.
 
-## Reproducible checks
+## Automated checks
 
-A clean project copy, without node_modules or a build directory, passed:
+- React production build: passed with pinned package-lock dependencies.
+- React model, data, rule and geometry tests: 15 passed.
+- reveal.js presentation tests: 6 passed, including numerical comparison, range/asset refusal, chronological split, candidate gates, complete study content and bundled runtime dependencies.
+- Three GLB exports regenerated from the current graphite vehicle geometry.
+- PDF: 44 pages, explicit layout overflow guard passed; rendered page contact sheets and representative detailed pages visually reviewed.
 
-- `npm ci --no-audit --no-fund` — installed the pinned dependency set.
-- `npm test` — 15 tests passed, 0 failed.
-- `npm run build` — Vite production build completed successfully.
+## Browser observations
 
-The included dist directory comes from this clean build. Initial dependency installation needs internet access. A cache-only install was also attempted and correctly required missing packages; the ordinary network install above succeeded.
-
-## Browser checks completed
-
-| Area | Observed result |
+| Area | Result |
 | --- | --- |
-| Desktop overview | Navigation, local typography, charts, map and vehicle rendered. |
-| Phone layouts | 360 and 390 pixel review frames; bottom navigation, More drawer, stacked cards and scenario form worked. The 360 frame had equal body client and scroll widths. |
-| Tablet and desktop | 768 and 1280 pixel review frames adapted to sidebar layouts. |
-| Three vehicle presentations | Exterior, Inside and Digital switched; original shared geometry remained selectable; zoom and reset worked. |
-| Missing measurements | Missing flow displayed an unavailable reading and unknown status; diagnostic rules requested sensor verification. |
-| Protection | Rear-left unlocked state remained distinct from door closure. No lock/unlock action exists. Parked location is explicitly illustrative. |
-| History | Search empty state, filters, scrubber, CSV export and playback worked. Playback reached the end and stopped. At the two missing minutes, values and reconstructed vehicle state remained unavailable. |
-| Care and mechanic | Inspection note saved. Mechanic hypothesis opened the corresponding repair scenario. |
-| Scenarios | Comparison produced different thermal trajectories; saving worked; flow 100 was rejected as out of range. |
-| Per-car learning | Next data cycle fitted a model from 62 sessions, validated and promoted v2. Selecting the retained v1 rolled back and recorded the action. |
-| Connections | Local-only mode refused cloud buffer upload. Reconnecting allowed simulated progress and cleared the demo buffer. |
-| Setup | Invalid activation code was rejected. Four installation checks gated continuation. Completing setup produced the ready state. |
-| Supporting pages | Garage, Settings, Help and introduction loaded; help accordion expanded. |
+| Desktop website | Overview and supporting car, protection, history, care, workshop, simulation, learning, kit, garage, setup, settings and help routes rendered without application error. Reviewed routes had no horizontal overflow. |
+| Narrow owner layout | 360-pixel outer review frame rendered the stacked car-first layout without horizontal overflow. |
+| Phone routes | All 12 supporting routes were checked in a 390-pixel outer frame; document scroll width equaled client width. The browser's scrollbar reduces usable content width. |
+| Three views | Exterior, Inside and Digital switched with the same component model and identity. Software rendering preserved occlusion. |
+| History gap | Keyboard scrubbing to 10:23 showed no recorded vehicle state and unavailable values; the UI did not fabricate missing geometry or readings. |
+| Simulation | The default repair comparison produced 45.3 °C versus 44.5 °C after five minutes, about 0.81 °C lower. |
+| Personal learning | Next data cycle generated 62 sessions, fitted and promoted v2; selecting the retained v1 restored it and recorded the choice. |
+| Presentation | All 36 scenes opened; heading, visual and takeaway bounds stayed within their slide. Actual website screenshot scenes, progressive card reveals and Study notes were visually checked. |
+| Presentation range guard | The 100 L/min teaching example was refused; the existing valid comparison remained unchanged. |
+| Runtime | No application exception was observed. Browser-extension metadata errors were unrelated to the delivered code. |
 
-No application runtime exception was observed in the reviewed flows. Browser-extension metadata errors were unrelated to the app.
+## Limits
 
-## Limits of this verification
+The review browser used the CPU software renderer because WebGL was unavailable. GPU rendering compiles but needs a real-device visual/performance check. This is not Safari/iOS/Android certification or a formal accessibility audit. Mobile slide presentations are best viewed landscape; the website itself supports portrait layouts.
 
-The QA browser did not provide WebGL. Its automatic Three.js SVGRenderer fallback was exercised with the same 3D geometry. The WebGL code compiles but GPU lighting, touch performance and rendering on physical devices require the frontend team's device check. This is responsive browser QA, not a Safari/iOS/Android device certification or formal accessibility audit.
+The prototype has generated readings and browser-local state. Real sensors, CAN/TCU/BMS access, cellular alerts, SD recovery, production authorization, cloud scheduling and field accuracy are integration work. Passing synthetic-data tests is not evidence of repair effectiveness or automotive readiness.
 
-No real telemetry, cloud scheduler, authentication, camera QR claim, push notification, automotive supply, CAN/TCU integration, SD-card upload or production model accuracy was tested. Daily/weekly timing is covered by unit tests; an actual week-long unattended cloud run is outside this local demonstration. The revised product proposal and INTEGRATION.md define that subsequent work.
+Static GLB exports are supplied for handoff. Interactive modes, component health, transparent overlays and view-specific effects are defined by the browser scene source; third-party viewers can render glTF materials differently.

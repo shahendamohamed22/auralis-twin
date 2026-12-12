@@ -7,16 +7,16 @@
     BlinkMacSystemFont,
     "Segoe UI",
     sans-serif;
-  color: #243e34;
-  background: #f5f7f4;
+  color: #151719;
+  background: #f3f4f6;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  --ink: #233e34;
-  --muted: #758179;
-  --green: #215e49;
-  --pale: #e9f1e8;
-  --line: #e6ebe4;
+  --ink: #151719;
+  --muted: #646b73;
+  --green: #151719;
+  --pale: #ebedf0;
+  --line: #dce0e4;
   --amber: #9b692c;
   --shadow: 0 8px 32px rgba(26, 57, 38, 0.025);
 }
@@ -105,7 +105,7 @@ a:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid #8fb5a6;
+  outline: 3px solid #7e8c4c;
   outline-offset: 4px;
 }
 button:hover:not(:disabled) {
@@ -116,7 +116,7 @@ select,
 textarea {
   width: 100%;
   min-width: 0;
-  border: 1px solid #dce5dc;
+  border: 1px solid #d9dfe4;
   background: #fff;
   border-radius: 10px;
   padding: 11px 13px;
@@ -144,7 +144,7 @@ select {
   cursor: pointer;
 }
 ::selection {
-  background: #d0e4cd;
+  background: #dfff6c;
 }
 main:focus {
   outline: none;
@@ -157,7 +157,7 @@ main:focus {
   display: flex;
   flex-direction: column;
   padding: 30px 17px 0;
-  background: #fcfdfb;
+  background: #ffffff;
   border-right: 1px solid var(--line);
 }
 .brand {
@@ -180,7 +180,7 @@ main:focus {
   font-weight: 750;
 }
 .brand-dot {
-  color: #9cbb87;
+  color: #adc642;
 }
 .car-switch {
   display: flex;
@@ -2772,7 +2772,7 @@ dd {
   top: -100px;
   left: 240px;
   z-index: 200;
-  background: #215e49;
+  background: #151719;
   color: white;
   padding: 15px;
   border-radius: 8px;
@@ -2793,7 +2793,7 @@ dd {
 }
 .fatal-error button {
   padding: 14px 22px;
-  background: #215e49;
+  background: #151719;
   color: #fff;
   border-radius: 8px;
 }

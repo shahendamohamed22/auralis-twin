@@ -1,20 +1,20 @@
 import * as THREE from "three";
 // Original Auralis One geometry. Meters, Y up, +X front. One topology, three presentations.
 const C = {
-  unknown: "#a6aba7",
-  body: "#b8c9b9",
-  dark: "#203732",
-  glass: "#233d3b",
-  battery: "#6ba99c",
-  motor: "#829ea1",
-  cooling: "#d7a35a",
+  unknown: "#a6adb3",
+  body: "#41484f",
+  dark: "#15191e",
+  glass: "#1c252f",
+  battery: "#98b2a7",
+  motor: "#87949f",
+  cooling: "#c18a3e",
   inverter: "#92a5b5",
-  doors: "#a4bcaa",
+  doors: "#41484f",
   gps: "#adc973",
   imu: "#a4a1c1",
   gateway: "#9a9fc1",
   backup: "#c39e6a",
-  wheels: "#293831",
+  wheels: "#1c2025",
 };
 function material(color, opts = {}) {
   return new THREE.MeshStandardMaterial({
@@ -70,7 +70,7 @@ export function buildCar({
     root.add(m);
     solids.push(m);
     if (selected === id) {
-      mat.emissive.set("#478f70");
+      mat.emissive.set("#b8d849");
       mat.emissiveIntensity = 0.32;
     }
     return m;
@@ -134,7 +134,7 @@ export function buildCar({
   cabin.visible = !inside && !wire;
   const roof = box([1.45, 0.065, 1.52], [-0.36, 1.75, 0], "body", C.body);
   roof.visible = !inside && !wire;
-  const chassis = box([3.7, 0.11, 1.63], [0, 0.42, 0], "body", "#293b35");
+  const chassis = box([3.7, 0.11, 1.63], [0, 0.42, 0], "body", "#24292e");
   chassis.visible = !wire;
   for (const side of [-1, 1]) {
     const z = side * 0.96;
@@ -169,7 +169,7 @@ export function buildCar({
         [0.065, 0.12, 0.06],
         [x - 0.45, 1.05, side * 0.87],
         "doors",
-        unlocked ? "#db9b4b" : "#c9da8c",
+        unlocked ? "#db9b4b" : "#dfff6c",
       );
       latch.visible = inside || wire;
     }
@@ -225,7 +225,7 @@ export function buildCar({
       );
       hub.rotation.x = Math.PI / 2;
     }
-  const front = box([0.025, 0.052, 1.58], [2.47, 0.9, 0], "body", "#efffe1", {
+  const front = box([0.025, 0.052, 1.58], [2.47, 0.9, 0], "body", "#f6f8ff", {
     emissive: "#e5ffc4",
     emissiveIntensity: 0.7,
   });
@@ -271,7 +271,7 @@ export function buildCar({
     [0.18, 0.46, 1.32],
     [2.03, 0.84, 0],
     "cooling",
-    coolingIssue === null ? C.unknown : coolingIssue ? C.cooling : "#6ba99c",
+    coolingIssue === null ? C.unknown : coolingIssue ? C.cooling : "#98b2a7",
   );
   part([0.38, 0.2, 0.3], [-1.65, 1.05, 0.52], "gateway");
   part([0.45, 0.27, 0.39], [-1.65, 0.85, -0.56], "backup");

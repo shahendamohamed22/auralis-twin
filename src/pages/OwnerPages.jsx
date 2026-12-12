@@ -47,128 +47,27 @@ import {
 } from "../components/UI.jsx";
 import VehicleView from "../components/VehicleView.jsx";
 import { vehicle, components, trace, downloadFile } from "../lib/data.js";
+function BoxIcon(){return <Activity size={16}/>;}
 export function Overview({ s, update, go, status, reading }) {
   return (
     <>
-      <PageTitle
-        eyebrow="A little peace of mind"
-        title={"Good morning, " + s.name + "."}
-        description="A clearer connection with your car."
-        action={
-          <Badge tone={status.online ? "good" : "neutral"} dot>
-            {status.online ? "Car connected" : "Last known state"}
-          </Badge>
-        }
-      />
-      <div className="overview-grid">
-        <Card className="hero-car">
-          <div className="hero-heading">
-            <div>
-              <span className="eyebrow">YOUR EVERYDAY COMPANION</span>
-              <h2>
-                Olive<span>Auralis One · 2026</span>
-              </h2>
-            </div>
-            <button className="text-link" onClick={() => go("car")}>
-              Explore car <ArrowUpRight size={16} />
-            </button>
+      <section className="studio-overview" aria-label="Olive vehicle monitoring studio">
+        <div className="studio-intro"><div><p className="eyebrow">YOUR PERSONAL VEHICLE TWIN</p><h1>Olive<span>Auralis One / 2026</span></h1><p>One car. A clearer picture.</p></div><Badge tone={status.online ? "good" : "neutral"}>{status.online ? "Connected · demo" : "Last known state"}</Badge></div>
+        <div className="studio-display">
+          <div className="studio-left">
+            <div className="studio-metric"><BatteryMedium size={21}/><span>Battery charge</span><strong>78<small>%</small></strong><p>Generated BMS reading</p></div>
+            <button className="studio-location" onClick={()=>go("protection")}><MapPin size={19}/><strong>Garden parking</strong><span>Zone B · last valid fix</span><ParkingMap/></button>
+            <div className="studio-mini"><Route size={19}/><span>Estimated range</span><strong>274 <small>km</small></strong></div>
           </div>
-          <VehicleView
-            mode={s.mode}
-            onMode={(mode) => update({ mode })}
-            selected={null}
-            onSelect={(selected) => {
-              update({ selected });
-              go("car");
-            }}
-            unlocked={!status.locked}
-            coolingIssue={status.quality ? status.coolingIssue : null}
-          />
-          <div className="hero-stats">
-            <Stat
-              icon={BatteryMedium}
-              label="Battery"
-              value="78"
-              unit="%"
-              detail="Ready for your next trip"
-            />
-            <Stat
-              icon={Route}
-              label="Estimated range"
-              value="274"
-              unit="km"
-              detail="Generated estimate"
-            />
-            <Stat
-              icon={LockKeyhole}
-              label="Protection"
-              value={status.locked ? "Locked" : "Check locks"}
-              detail={
-                status.locked
-                  ? "All 4 doors report locked"
-                  : "Rear left reports unlocked"
-              }
-            />
+          <div className="studio-vehicle"><VehicleView mode={s.mode} onMode={(mode)=>update({mode})} selected={null} onSelect={(selected)=>{update({selected});go("car");}} unlocked={!status.locked} coolingIssue={status.quality?status.coolingIssue:null}/><button className="studio-explore" onClick={()=>go("car")}>Explore the components <BoxIcon/></button><span className="studio-asset">AUR-001 · ORIGINAL EV KIT</span></div>
+          <div className="studio-right">
+            <button className="studio-state" onClick={()=>go("protection")}><span><LockKeyhole size={19}/> Door locks</span><strong>{status.locked?"All locked":"Check rear left"}</strong><small>Position monitoring only</small></button>
+            <button className="studio-state" onClick={()=>go("devices")}><span><Zap size={19}/> Independent power</span><strong>84<em>%</em></strong><Progress value={84}/><small>Awake while the car is off</small></button>
+            <div className={"studio-care "+(!status.quality?"unknown":"")}><span><Wind size={19}/>{!status.quality?"Signal unavailable":status.coolingIssue?"1 care observation":"No active cooling alert"}</span><h2>{!status.quality?"Check the signal.":status.coolingIssue?"A little care. A clearer journey.":"Ready for the day."}</h2><p>{!status.quality?"Flow data is missing. Restore a valid reading before drawing a conclusion.":status.coolingIssue?"Cooling flow is below Olive’s usual pattern. See the evidence and next steps.":"No issue detected in the available cooling readings."}</p><Button onClick={()=>go("care")}>Review care</Button></div>
           </div>
-        </Card>
-        <div className="overview-side">
-          <Card className="protection-summary">
-            <span className="round-icon">
-              <ShieldCheck size={24} />
-            </span>
-            <Badge
-              tone={status.locked && !status.moving ? "good" : "attention"}
-            >
-              {status.moving
-                ? "Movement detected"
-                : status.locked
-                  ? "Looking out for Olive"
-                  : "One door is unlocked"}
-            </Badge>
-            <h2>
-              {status.locked && !status.moving
-                ? "Parked. Protected."
-                : "Worth a quick look."}
-            </h2>
-            <p>
-              Your extension stays awake,
-              <br />
-              even when your car is off.
-            </p>
-            <div className="inline-detail">
-              <span>Independent power</span>
-              <strong>84%</strong>
-            </div>
-            <Progress value={84} />
-            <button className="text-link" onClick={() => go("protection")}>
-              View protection <ArrowUpRight size={16} />
-            </button>
-          </Card>
-          <Card className="care-summary">
-            <div className="card-head">
-              <span className="round-icon amber">
-                <Wind size={21} />
-              </span>
-              <Badge tone={status.coolingIssue ? "attention" : "good"}>
-                {status.coolingIssue ? "1 care item" : "All caught up"}
-              </Badge>
-            </div>
-            <h2>
-              {status.coolingIssue
-                ? "A little care goes a long way."
-                : "A good day for your car."}
-            </h2>
-            <p>
-              {status.coolingIssue
-                ? "Cooling flow is lower than Olive’s usual pattern. A check can help explain why."
-                : "No cooling rule is active in this demo state. Keep up your regular inspections."}
-            </p>
-            <Button variant="soft" onClick={() => go("care")} icon={ArrowRight}>
-              See what needs attention
-            </Button>
-          </Card>
         </div>
-      </div>
+        <div className="studio-ribbon"><span><Activity size={18}/> Readings every 5 seconds</span><span><ShieldCheck size={18}/> Monitoring only</span><span><Radio size={18}/> {s.connection==="online"?"Cloud demo":s.connection==="local"?"Local only":"Disconnected"}</span><button onClick={()=>go("history")}>View this car’s story</button></div>
+      </section>
       <div className="three-grid home-lower">
         <Card className="week-card">
           <CardHead

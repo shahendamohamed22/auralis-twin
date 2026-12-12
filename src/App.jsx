@@ -174,6 +174,7 @@ function Application() {
   }, []);
   useEffect(() => {
     document.title = (routes[page] || "Page not found") + " · Auralis";
+    window.scrollTo({ top: 0, behavior: "instant" });
   }, [page]);
   useEffect(() => {
     function key(e) {
@@ -486,6 +487,14 @@ function Application() {
         </div>
       </aside>
       <div className="app-shell" inert={drawer ? true : undefined}>
+        <div className="studio-masthead">
+          <button className="studio-brand" onClick={() => go("overview")} aria-label="Auralis home"><img src="./mark.svg" alt=""/>auralis<span>®</span></button>
+          <nav className="studio-nav" aria-label="Desktop navigation">
+            {[["overview","Monitor"],["protection","Protect"],["history","History"],["care","Care"],["simulation","What if"]].map(([id,label])=><button key={id} onClick={()=>go(id)} aria-current={page===id?"page":undefined} className={page===id?"active":""}>{label}</button>)}
+            <details className="studio-more" key={page}><summary>More <ChevronDown size={14}/></summary><div>{[["car","My car"],["garage","Garage"],["learning","My car’s model"],["workshop","Workshop"],["devices","My kit"],["setup","Connect a kit"],["settings","Settings"],["help","Help & guide"],["welcome","About Auralis"]].map(([id,label])=><button key={id} onClick={()=>go(id)}>{label}</button>)}<a href="./presentation/index.html">Project presentation</a></div></details>
+          </nav>
+          <button className="studio-profile" onClick={()=>go("settings")}><span className="avatar">AF</span><span><strong>{s.name}</strong><small>{s.role === "owner" ? "Car owner" : "Mechanic"}</small></span><ChevronDown size={14}/></button>
+        </div>
         <header className="topbar">
           <button
             className="mobile-menu icon-button"

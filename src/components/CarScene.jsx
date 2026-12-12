@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-import { SVGRenderer } from "three/addons/renderers/SVGRenderer.js";
+import { SoftwareRenderer } from "../lib/software-renderer.js";
 import { RotateCcw, Minus, Plus, Move3D } from "lucide-react";
 import { buildCar, disposeModel } from "../lib/car-model.js";
 export default function CarScene({
@@ -44,9 +44,9 @@ export default function CarScene({
         renderer.shadowMap.enabled = true;
         renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       } else {
-        renderer = new SVGRenderer();
+        renderer = new SoftwareRenderer();
         renderer.setQuality("high");
-        renderer.setClearColor("#fafcf7");
+        renderer.setClearColor("#f3f4f6");
         setVector(true);
       }
       renderer.domElement.setAttribute(
@@ -57,7 +57,7 @@ export default function CarScene({
       el.appendChild(renderer.domElement);
       scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
-      camera.position.set(5.7, 4.1, 5.8);
+      camera.position.set(5.7, 3.2, 5.8);
       controls = new OrbitControls(camera, renderer.domElement);
       controls.target.set(0, 0.73, 0);
       controls.enableDamping = gpu;
@@ -76,7 +76,7 @@ export default function CarScene({
         pmrem.dispose();
       }
       scene.add(new THREE.AmbientLight("#ffffff", gpu ? 1.2 : 0.78));
-      const light = new THREE.DirectionalLight("#fff9ef", gpu ? 3 : 0.8);
+      const light = new THREE.DirectionalLight("#ffffff", gpu ? 3 : 0.8);
       light.position.set(3, 7, 5);
       if (gpu) {
         light.castShadow = true;
@@ -99,7 +99,7 @@ export default function CarScene({
         gpu
           ? new THREE.ShadowMaterial({ opacity: 0.1 })
           : new THREE.MeshBasicMaterial({
-              color: "#d9e1d2",
+              color: "#d9dde2",
               transparent: true,
               opacity: 0.38,
             }),
@@ -219,7 +219,7 @@ export default function CarScene({
   function reset() {
     const e = engine.current;
     if (e) {
-      e.camera.position.set(5.7, 4.1, 5.8);
+      e.camera.position.set(5.7, 3.2, 5.8);
       e.controls.target.set(0, 0.73, 0);
       e.controls.update();
       e.dirty = true;
@@ -247,7 +247,7 @@ export default function CarScene({
         </button>
       </div>
       <span className="orbit-tip">
-        <Move3D size={13} /> Drag to explore{vector ? " · vector 3D" : ""}
+        <Move3D size={13} /> Drag to explore{vector ? " · software 3D" : ""}
       </span>
     </div>
   );

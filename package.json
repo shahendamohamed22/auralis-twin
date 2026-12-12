@@ -1,6 +1,6 @@
 {
   "name": "auralis-vehicle-twin",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "private": true,
   "type": "module",
   "description": "A complete local React demonstration of a personal vehicle digital twin.",

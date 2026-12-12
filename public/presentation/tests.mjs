@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { scenario,trainModel,evaluateCandidate } from './src/model.js';
+import { generateSessions } from './src/data.js';
+import { slides } from './src/content.js';
+const model=JSON.parse(fs.readFileSync(new URL('./assets/initial-model.json',import.meta.url)));
+const input={flow:2.2,load:3.2,temperature:42.1,inlet:29,ambient:28};
+test('repair comparison computes equal-horizon outcomes and restored flow is cooler in this example',()=>{const b=scenario(model,input),r=scenario(model,{...input,flow:4.8});assert.equal(r.values.length,31);assert.equal(r.values.at(-1).minute,5);assert.equal(b.values[0].temperature,r.values[0].temperature);assert.ok(r.final<b.final);assert.ok(Math.abs((b.final-r.final)-.81)<.03);});
+test('unsupported, missing or wrong-asset inputs fail rather than generating a chart',()=>{assert.throws(()=>scenario(model,{...input,flow:100}),/flow/);assert.throws(()=>scenario(model,{...input,load:NaN}),/load/);assert.throws(()=>scenario(model,input,'ANOTHER-CAR'),/compatible/);});
+test('all slider endpoints produce finite bounded-example outputs',()=>{for(const flow of [1.5,2.2,4.8,6])for(const load of [.8,3.2,4]){const r=scenario(model,{...input,flow,load});assert.ok(r.values.every(p=>Number.isFinite(p.temperature)&&p.temperature>38&&p.temperature<48));}});
+test('training uses disjoint chronological sessions and compares a challenger on the same cohort',()=>{const sessions=generateSessions();const c=trainModel(sessions,{version:2,referenceModel:model});assert.ok(c.trainingSessions.every(s=>!c.testSessions.includes(s)));assert.equal(c.trainingSessions.length,42);assert.equal(c.testSessions.length,18);assert.equal(c.referenceModelId,model.id);assert.ok(Number.isFinite(c.referenceMae));assert.equal(evaluateCandidate(c,model).promote,true);assert.equal(evaluateCandidate({...c,mae:10},model).promote,false);});
+test('presentation has complete study text and only valid source references',()=>{assert.equal(slides.length,36);assert.equal(new Set(slides.map(s=>s.kind)).size,36);for(const s of slides){assert.equal(s.notes.length,3);assert.ok(s.notes.join(' ').length>650);assert.ok(s.act>=0&&s.act<=4);assert.ok((s.refs||[]).every(n=>n>=1&&n<=37));}});
+test('offline delivery contains every direct runtime dependency',()=>{const html=fs.readFileSync(new URL('./index.html',import.meta.url),'utf8');assert.ok(html.includes('reveal.js'));const refs=[...html.matchAll(/(?:src|href)="(\.\/[^"#]+)"/g)].map(m=>m[1]);for(const file of refs)assert.ok(fs.existsSync(new URL(file,import.meta.url)),file);assert.ok(!/<(?:script|link)[^>]+(?:src|href)="https?:/i.test(html));for(const file of ['assets/manrope-regular.woff2','assets/overview.jpg','assets/simulation.jpg','assets/mobile.jpg','vendor/three/build/three.core.js','vendor/reveal/dist/plugin/notes.js'])assert.ok(fs.existsSync(new URL('./'+file,import.meta.url)),file);});

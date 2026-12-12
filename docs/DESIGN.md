@@ -1,30 +1,28 @@
-# Auralis design direction
+# Auralis / Platinum edition · design baseline
+26 November 2026 · Plan recorded before implementation
 
-## Brand and information hierarchy
+## Reference study
+Both supplied images use a central vehicle on an illuminated oval stage, a cool gray canvas, floating white cards, a compact horizontal pill navigation, dark controls and tiny lime markers. Their retail facts and branded vehicles are not the Auralis product. We adapt the visual hierarchy, not those claims or assets.
 
-Auralis is a working name. Olive is the example vehicle, an original compact EV demonstrator. The experience is designed around calm reassurance and a clear next step: where the car is, what it reports, what needs attention, and what history supports the decision.
+## Shared theme
+- Canvas #F3F4F6; raised surface #FFFFFF; recessed panel #E9ECEF.
+- Main text / controls #151719; secondary text #646B73; borders #DCE0E4.
+- Brand lime #DFFF6C on graphite or with graphite text. Never use lime text on white.
+- Healthy #17754B, attention #9B5A12, urgent #B42332, unknown #6D747C, simulation #6454A4. Always show a word or icon alongside color.
+- Manrope UI type, 16 px body and 14 px regular labels. Clear focus, keyboard operation, 44 px touch targets, reduced motion.
+- Soft shadows, 20–28 px corners, restrained glass surfaces with solid readable content. White backgrounds throughout.
 
-Warm white surfaces, deep teal type and controls, muted olive details, and restrained amber care states. The 3D car is the focal point of the owner overview. Secondary explanations remain outside the model. Three modes reuse one identity and geometry rather than creating unrelated twins.
+## Website plan
+Keep the existing React routes, asset AUR-001, KIT-EV-01/r2, history and model logic. Desktop uses a top masthead (Monitor, Protect, History, Care, What if) plus More for all supporting routes. Mobile keeps bottom navigation and a complete drawer. Overview becomes an automotive studio: title and current status; large original graphite EV on a light stage; separate battery/range, locks, kit-power and care cards. Component inspection retains Exterior, Inside and Digital views with identical IDs. Care, Workshop and What if remain one evidence-to-scenario journey. Settings, Help, Garage, Setup, Devices and model lifecycle receive the same style.
 
-Manrope is bundled locally. Lucide icons provide a consistent vector vocabulary. Original SVG illustrations cover parked location, the learning cycle and the blueprint. Motion is limited to a slow orbit, a location pulse, a walking-line preview and interaction feedback; `prefers-reduced-motion` disables it.
+## Model and data rules
+Original procedural EV geometry is retained; no Lamborghini or film vehicle is copied. Improve materials and replace the painter-order SVG fallback with a depth-buffered software renderer. A 3D render never supplies a missing sensor. Report lock position separately from closure; no actuator commands. Keep generated-data labels, original historical gaps, asset-scoped models, range rejection and model gates. Heat load remains a synthetic nominal input; no new field-accuracy claims. Offline, QR, cloud and scheduling production limits remain explicit.
 
-Owners see plain-language care items. Mechanics get aligned traces, rule-based hypotheses, assumed inputs, same-car predictions and model evidence. All modes show a generated-data label. Gray means unmonitored, not healthy. Lock readings are not action buttons.
+## Presentation plan
+Use the actual reveal.js library with locally bundled assets, not an imitation slideshow. Story arc: owner problem → twin idea → editions → signals/hardware/power → offline/history → product walkthrough → diagnosis/what-if → validation/MLOps → service/business → delivery and team decisions. Use progressive fragments, Auto-Animate, vector architectures, a live parameter comparison, 3D view switching and complete speaker notes. Keep slide text brief; notes carry the explanation. Add contents navigation, keyboard/touch, notes/study mode and reduced-motion support.
 
-Desktop uses a compact sidebar. Phones use a fixed bottom bar, a complete More drawer, one-column panels, larger form inputs and stacked comparison results. The responsive harness provides exact iframe viewport widths for review without browser extensions.
+## Documentation plan
+Retain the comprehensive existing explanation and source register. Replace palette and every website capture, correct navigation and renderer descriptions, add the design baseline and reveal.js usage. Make demo evidence, proposed targets and production gaps explicit. Include editable generation source in the handoff so future screenshots can be regenerated.
 
-## Research references
-
-Reviewed public references on 11 November 2026:
-
-- [Dribbble — EV Smart Car Dashboard & Control App UI, Diponkar Kabiraj](https://dribbble.com/shots/27237321-EV-Smart-Car-Dashboard-Control-App-UI): a vehicle-centered hierarchy, spacious cards and restrained green accents. Our product omits remote controls entirely.
-- [Dribbble — electric car dashboard collection](https://dribbble.com/search/electric-car-dashboard): compared information density, 3D focal areas and companion-dashboard compositions.
-- [Behance — BYD Smart EV Companion App UI/UX Design](https://www.behance.net/gallery/251105717/BYD-Smart-EV-Companion-App-UIUX-Design): reviewed companion-app task organization. Its dark direction was not adopted.
-- [Prototypr — Vehicle Dashboard, light version](https://prototypr.io/inspiration/vehicle-dashboard-light-version): reviewed a light companion-dashboard reference.
-- [Three.js documentation](https://threejs.org/docs/): renderer, geometry, controls and glTF implementation reference.
-- [Vite guide](https://vite.dev/guide/): local development and static build workflow.
-
-These are inspiration and implementation references, not bundled assets. All layout, CSS, car geometry, illustrations and generated data in this project were authored for this delivery. No third-party UI screenshot, logo, car CAD or photo is reused.
-
-## Next design work for production
-
-Validate terminology and readable sizing with real owners and mechanics; perform assistive-technology and contrast audits; implement Arabic/RTL localization; optimize the geometry for low-powered phones; introduce verified OEM vehicle catalogs; test installation, local connection and consent with physical devices. Production security, consent and accessibility requirements need validation beyond this demonstration.
+## Delivery and acceptance
+Deliver the runnable React folder, standalone reveal.js folder with source and bundled dependencies, revised PDF, shared design plan, README and a complete bundle. Verify production build, existing model/geometry tests, all routes, desktop/mobile layouts, three car views, replay, comparison and training controls. Review all slides for fit and navigation, render all PDF pages and inspect final layout. No deployment or vehicle connection is needed for this downloadable-project handoff.
